@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد مبارك 👀</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ffeef4,#fff5f7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    user-select:none;
+}
+
+.page{
+    display:none;
+    width:100%;
+    height:100%;
+    position:relative;
+}
+
+.active{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+/* ✨ الأزرار ✨ */
+
+button{
+    padding:16px 45px;
+    border:none;
+    border-radius:50px;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:all .25s cubic-bezier(.25,.8,.25,1);
+    margin:15px;
+    letter-spacing:.5px;
+    outline:none;
+}
+
+.start-btn,
+.yes{
+    background:linear-gradient(135deg,#ff4f87,#ff2f72);
+    color:white;
+
+    box-shadow:
+    0 7px 20px rgba(255,47,114,.35);
+}
+
+.start-btn:hover,
+.yes:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 10px 25px rgba(255,47,114,.5);
+}
+
+.start-btn:active,
+.yes:active{
+    transform:translateY(1px);
+}
+
+.no{
+    background:linear-gradient(135deg,#757f9a,#4a569d);
+    color:white;
+    position:absolute;
+
+    box-shadow:
+    0 7px 20px rgba(74,86,157,.3);
+
+    transition:
+    left .15s ease-out,
+    top .15s ease-out,
+    transform .1s;
+}
+
+.no:active{
+    transform:scale(.9);
+}
+
+/* ✨ النصوص ✨ */
+
+h1{
+    color:#ff2f72;
+    font-size:38px;
+    margin-bottom:40px;
+
+    text-shadow:
+    1px 1px 3px rgba(0,0,0,.05);
+}
+
+/* ✨ الصفحة الأخيرة ✨ */
+
+#page3{
+    background:
+    radial-gradient(circle at top,#ffd6e7,#fff5f7 60%);
+    overflow:hidden;
+}
+
+.glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+
+    background:rgba(255,105,180,.18);
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    animation:pulse 4s infinite alternate;
+}
+
+@keyframes pulse{
+
+    from{
+        transform:scale(.8);
+    }
+
+    to{
+        transform:scale(1.2);
+    }
+}
+
+.message-box{
+    position:relative;
+    z-index:2;
+
+    animation:fadeUp 1.5s ease;
+}
+
+.message{
+    font-size:34px;
+    color:#ff2f72;
+
+    width:85%;
+    line-height:2;
+
+    font-weight:bold;
+
+    background:rgba(255,255,255,.25);
+
+    border:
+    1px solid rgba(255,255,255,.4);
+
+    padding:35px;
+
+    border-radius:35px;
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+    0 10px 40px rgba(255,105,180,.18),
+    inset 0 0 20px rgba(255,255,255,.2);
+
+    text-shadow:
+    0 2px 8px rgba(255,255,255,.5);
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:
+        translateY(40px)
+        scale(.95);
+    }
+
+    to{
+        opacity:1;
+        transform:
+        translateY(0)
+        scale(1);
+    }
+}
+
+/* ✨ الإيموجيات المتطايرة ✨ */
+
+.hearts{
+    position:absolute;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    opacity:0;
+
+    animation:
+    float 5s linear forwards;
+}
+
+@keyframes float{
+
+    0%{
+        transform:
+        translateY(100vh)
+        rotate(0deg)
+        scale(0);
+
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:
+        translateY(-20vh)
+        rotate(360deg)
+        scale(1.5);
+
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- الصفحة الأولى -->
+
+<div class="page active" id="page1">
+
+    <button class="start-btn" onclick="goPage2()">
+        انقر هنا 👀
+    </button>
+
+</div>
+
+<!-- الصفحة الثانية -->
+
+<div class="page" id="page2">
+
+    <h1>هل تحبني؟ 👀</h1>
+
+    <div style="display:inline-block; position:relative;">
+
+        <button class="yes" onclick="showLove()">
+            نعم 🤍
+        </button>
+
+    </div>
+
+    <button class="no" id="noBtn">
+        لا 😒
+    </button>
+
+</div>
+
+<!-- الصفحة الثالثة -->
+
+<div class="page" id="page3">
+
+    <div class="hearts" id="hearts"></div>
+
+    <div class="glow"></div>
+
+    <div class="message-box">
+
+        <div class="message">
+
+            🤍 وأنا أحبك 🤍
+            <br><br>
+
+            ✨ عيدك مبارك ✨
+            <br>
+
+            🤭 كل عام وحنا بخير 🤭
+            <br>
+
+            🎉 وينعاد علينا بالخير والسرور والتفوق 🎉
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const noBtn =
+document.getElementById("noBtn");
+
+/* الانتقال للصفحة الثانية */
+
+function goPage2(){
+
+    document
+    .getElementById("page1")
+    .classList.remove("active");
+
+    document
+    .getElementById("page2")
+    .classList.add("active");
+
+    /* مكان زر لا بالبداية */
+
+    const yesBtn =
+    document.querySelector(".yes");
+
+    const rect =
+    yesBtn.getBoundingClientRect();
+
+    noBtn.style.left =
+    (rect.right + 20) + "px";
+
+    noBtn.style.top =
+    rect.top + "px";
+}
+
+/
